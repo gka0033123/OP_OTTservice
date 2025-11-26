@@ -157,15 +157,43 @@ def display_movie_details(movie_id):
 
         # OTT 정보
         st.markdown("### 🌐 OTT 시청 가능 플랫폼")
+        st.caption("아이콘 클릭 시 해당 OTT의 시청 페이지로 이동합니다.") # 안내 문구 추가
+
         providers_data = get_watch_providers(movie_id)
+        
+        ott_base_link = None
         if 'KR' in providers_data['results']:
+            if 'link' in providers_data['results']['KR']:
+                 ott_base_link = providers_data['results']['KR']['link']
+
             providers = providers_data['results']['KR']
-            if 'flatrate' in providers:
-                cols = st.columns(6)
-                for i, provider in enumerate(providers['flatrate']):
-                    with cols[i % 6]:
-                        st.image("https://image.tmdb.org/t/p/w500" + provider['logo_path'], width=50)
-                        st.caption(provider['provider_name'])
+
+        
+
+        if 'flatrate' in providers:
+            cols = st.columns(6)
+                
+            for i, provider in enumerate(providers['flatrate']):
+                with cols[i % 6]:
+                    logo_path = provider['logo_path']
+                    provider_name = provider['provider_name']
+                        
+                    # OTT 로고 URL 생성
+                    logo_url = f"https://image.tmdb.org/t/p/w500{logo_path}"
+                        
+                    # 마크다운을 사용하여 이미지에 하이퍼링크 적용
+                    # 현재는 모든 OTT 아이콘을 공통의 'ott_base_link' (TMDB 통합 링크)로 연결
+                    # 개별 OTT의 직접적인 영화 페이지 URL은 TMDB가 제공하지 않으므로, 
+                    # 최선책인 TMDB의 해당 영화 OTT 정보 페이지로 연결합니다.
+                    if ott_base_link:
+                        markdown_link = f"[![{provider_name}]({logo_url})](/{ott_base_link})"
+                    else:
+                        # 링크 정보가 없을 경우 이미지 캡션만 표시
+                        markdown_link = f"![{provider_name}]({logo_url})"
+
+                    st.markdown(markdown_link, unsafe_allow_html=True)
+                    st.caption(provider_name)
+
             else:
                 st.info("현재 한국에서 스트리밍 가능한 OTT 정보가 없습니다.")
         else:
