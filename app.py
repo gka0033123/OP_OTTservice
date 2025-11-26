@@ -184,46 +184,80 @@ with tab1:
             st.markdown("### 📜 줄거리")
             st.write(detail.get('overview', '줄거리 정보가 없습니다.'))
 
-            # OTT 정보
-            st.markdown("### 🌐 OTT 시청 가능 플랫폼")
-            providers_data = get_watch_providers(movie_id)
-            if 'KR' in providers_data['results']:
-                providers = providers_data['results']['KR']
-                if 'flatrate' in providers:
-                    cols = st.columns(6)
-                    for i, provider in enumerate(providers['flatrate']):
-                        with cols[i % 6]:
-                            st.image("https://image.tmdb.org/t/p/w500" + provider['logo_path'], width=50)
-                            st.caption(provider['provider_name'])
-                else:
-                    st.info("현재 한국에서 스트리밍 가능한 OTT 정보가 없습니다.")
-            else:
-                st.info("한국 시청 가능 정보를 찾을 수 없습니다.")
+            # -----------------------------
+        # OTT 제공처
+        # -----------------------------
+        st.markdown("---")
+        st.subheader("📺 시청 가능한 OTT")
 
-            # YouTube 영상
-            st.markdown("### 🎬 관련 YouTube 영상")
-            youtube_queries = [f"{detail['title']} 리뷰", f"{detail['title']} trailer", f"{detail['title']} OST"]
-            seen_video_ids = set()
-            youtube_cols = st.columns(3)
-            col_idx = 0
-            
-            for query in youtube_queries:
-                videos = youtube_search(query, max_results=3)
-                for item in videos.get('items', []):
-                    video_id = item['id']['videoId']
-                    if video_id not in seen_video_ids:
-                        seen_video_ids.add(video_id)
-                        
-                        with youtube_cols[col_idx % 3]:
-                            st.video(f"https://www.youtube.com/watch?v={video_id}")
-                            st.caption(item['snippet']['title'])
-                        col_idx += 1
-                        if col_idx >= 3:
-                            break
-                if col_idx >= 3:
-                    break
+        providers = get_watch_providers(movie_id)
+
+        if "results" in providers and "KR" in providers["results"]:
+            kr = providers["results"]["KR"]
+            ott_link = kr.get("link")
+            flatrate = kr.get("flatrate", [])
+
+            if flatrate:
+                cols = st.columns(5)
+
+                for idx, ott in enumerate(flatrate):
+                    with cols[idx % 5]:
+                        logo = ott.get("logo_path")
+                        name = ott.get("provider_name")
+
+                        if logo:
+                            logo_url = "https://image.tmdb.org/t/p/w200" + logo
+                            st.markdown(
+                                f"""
+                                <a href="{ott_link}" target="_blank">
+                                    <img src="{logo_url}" width="60"/>
+                                </a>
+                                """,
+                                unsafe_allow_html=True
+                            )
+                        st.caption(name)
+            else:
+                st.write("한국에서 이용 가능한 OTT 정보가 없습니다.")
         else:
-            st.error("영화 상세 정보를 불러오는 데 실패했습니다.")
+            st.write("OTT 정보가 없습니다.")
+
+        # -----------------------------
+        # YouTube 추천 영상
+        # -----------------------------
+        st.markdown("---")
+        st.subheader("📺 YouTube 추천 영상")
+
+        search_terms = [
+            f"{detail['title']} review",
+            f"{detail['title']} analysis",
+            f"{detail['title']} ost",
+            f"{detail['title']} trailer",
+        ]
+
+        videos = []
+        for term in search_terms:
+            result = youtube_search(term, max_results=3)
+            if "items" in result:
+                videos.extend(result["items"])
+
+        seen = set()
+        unique_videos = []
+        for v in videos:
+            vid = v["id"]["videoId"]
+            if vid not in seen:
+                unique_videos.append(v)
+                seen.add(vid)
+
+        video_cols = st.columns(3)
+
+        for idx, v in enumerate(unique_videos[:12]):
+            snippet = v["snippet"]
+            video_id = v["id"]["videoId"]
+            with video_cols[idx % 3]:
+                st.image(snippet["thumbnails"]["medium"]["url"])
+                st.markdown(f"**{snippet['title']}**")
+                st.caption(f"채널: {snippet['channelTitle']}")
+                st.markdown(f"[YouTube에서 보기](https://www.youtube.com/watch?v={video_id})")
 
 
 # ============================================================
