@@ -66,6 +66,21 @@ def get_watch_providers(movie_id):
     params = {"api_key": TMDB_KEY}
     return requests.get(url, params=params).json()
 
+# -----------------------------
+# TMDB / YouTube API 함수 (기존 유지)
+# -----------------------------
+# ... (기존 search_movie, get_movie_detail, get_watch_providers 함수 유지) ...
+
+def get_similar_movies(movie_id):
+    """TMDB API를 사용하여 특정 영화와 유사한 영화 목록을 가져옵니다."""
+    url = f"https://api.themoviedb.org/3/movie/{movie_id}/similar"
+    params = {"api_key": TMDB_KEY, "language": "ko-KR"}
+    response = requests.get(url, params=params)
+    return response.json() if response.status_code == 200 else {"results": []}
+
+# ... (기존 youtube_search, get_ai_movie_recommendations 함수 유지) ...
+
+
 def youtube_search(query, max_results=5):
     url = "https://www.googleapis.com/youtube/v3/search"
     params = {
@@ -78,6 +93,7 @@ def youtube_search(query, max_results=5):
     }
     response = requests.get(url, params=params)
     return response.json() if response.status_code == 200 else {}
+
 
 def get_ai_movie_recommendations(user_input):
     model = genai.GenerativeModel('gemini-2.5-flash')
@@ -154,9 +170,37 @@ def display_movie_details(movie_id):
                 st.info("현재 한국에서 스트리밍 가능한 OTT 정보가 없습니다.")
         else:
             st.info("한국 시청 가능 정보를 찾을 수 없습니다.")
+        
+        # --- [새로운 기능] 유사 영화 추천 섹션 ---
+        st.markdown("---")
+        st.markdown("### 🎬 이 영화와 유사한 추천 작품")
+        
+        similar_movies_data = get_similar_movies(movie_id)
+        similar_results = similar_movies_data.get("results", [])
+        
+        if similar_results:
+            # 최대 8개까지만 보여줍니다.
+            cols = st.columns(4) 
+            for idx, movie in enumerate(similar_results[:8]):
+                with cols[idx % 4]:
+                    poster = movie.get("poster_path")
+                    title = movie.get("title")
+                    year = movie.get("release_date", "")[:4]
+                    
+                    if poster:
+                        st.image("https://image.tmdb.org/t/p/w500" + poster, width=150)
+                        
+                    # 클릭 시 해당 영화의 상세 정보로 이동
+                    if st.button(f"{title} ({year})", key=f"similar_{movie['id']}"):
+                        st.session_state.selected_movie_id = movie["id"]
+                        st.rerun()
+        else:
+            st.info("유사한 추천 영화를 찾지 못했습니다.")
+        st.markdown("---")
+        # ---------------------------------------------
 
-        # YouTube 영상
-        st.markdown("### 🎬 관련 YouTube 영상")
+        # YouTube 영상 (기존 로직 유지)
+        st.markdown("### 🎥 관련 YouTube 영상")
         youtube_queries = [f"{detail['title']} 리뷰", f"{detail['title']} trailer", f"{detail['title']} OST"]
         seen_video_ids = set()
         youtube_cols = st.columns(3)
