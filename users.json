@@ -1,0 +1,62 @@
+{
+    "함은규": {
+        "password": "gkadmsrb",
+        "nickname": "함은규",
+        "favorites": [
+            "어벤져스: 인피니티 워",
+            "어벤져스",
+            "아이언맨 3",
+            "캡틴 아메리카: 윈터 솔져",
+            "캡틴 아메리카: 시빌 워"
+        ],
+        "otts": [
+            "Netflix",
+            "Disney+"
+        ],
+        "subscriptions": [
+            {
+                "name": "Netflix",
+                "plan": "월간: Basic",
+                "price": 9900,
+                "start_date": "2025-11-28",
+                "cycle": "월간",
+                "next_payment": "2025-12-28"
+            },
+            {
+                "name": "Disney+",
+                "plan": "월간: Standard",
+                "price": 9900,
+                "start_date": "2025-11-14",
+                "cycle": "월간",
+                "next_payment": "2025-12-14"
+            }
+        ],
+        "watched_history": [
+            {
+                "id": 1726,
+                "title": "아이언맨",
+                "poster_path": "/ziReGUV3xURsWmcmsn2GOunPc0L.jpg"
+            },
+            {
+                "id": 68721,
+                "title": "아이언맨 3",
+                "poster_path": "/5aHoACZhLJR95uQN4Hd2k6swUZq.jpg"
+            },
+            {
+                "id": 268,
+                "title": "배트맨",
+                "poster_path": "/9SZjh4c1Th7MjBWc8T4x4gdF4yT.jpg"
+            },
+            {
+                "id": 24428,
+                "title": "어벤져스",
+                "poster_path": "/krgjV3rJtBcEpQehODKXNCt6uFL.jpg"
+            },
+            {
+                "id": 299536,
+                "title": "어벤져스: 인피니티 워",
+                "poster_path": "/kmP6viwzcEkZeoi1LaVcQemcvZh.jpg"
+            }
+        ]
+    }
+}
