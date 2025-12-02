@@ -6,7 +6,7 @@ import user_manager
 import views
 from config import OTT_PLANS, normalize_ott_name, TMDB_KEY
 
-st.set_page_config(page_title="영화 추천 & OTT 구독 캘린더", layout="wide")
+st.set_page_config(page_title="OTT 통합 관리 서비스", layout="wide")
 
 # ---------------------------------------------------------
 # 1. 세션 상태 초기화
@@ -30,7 +30,7 @@ else:
     with st.sidebar:
         st.success(f"👤 **{st.session_state.current_user['nickname']}**님 접속 중")
         st.markdown("---")
-        st.markdown("❤️ **나의 찜 목록**")
+        st.markdown(" **나의 찜 목록**")
         favs = st.session_state.current_user.get("favorites", [])
         if favs:
             for f in favs: st.write(f"- {f}")
@@ -46,7 +46,7 @@ else:
     # ---------------------------------------------------------
     # 3. 메인 타이틀 및 글로벌 내비게이션 영역 (★항상 표시★)
     # ---------------------------------------------------------
-    st.title("🎬 영화 추천 & 📅 OTT 구독 관리 서비스")
+    st.title(" 영화 추천 &  OTT 구독 관리 서비스")
     
     # 세션 상태 초기화 후 탭 이동 함수
     def switch_to_tab(tab_name):
@@ -61,11 +61,11 @@ else:
     nav_cols = st.columns(3)
     
     with nav_cols[0]:
-        btn_search = st.button("🎬 영화 검색", key="nav_search", use_container_width=True)
+        btn_search = st.button(" 영화 검색", key="nav_search", use_container_width=True)
     with nav_cols[1]:
-        btn_calendar = st.button("📅 OTT 구독 달력", key="nav_calendar", use_container_width=True)
+        btn_calendar = st.button(" OTT 구독 달력", key="nav_calendar", use_container_width=True)
     with nav_cols[2]:
-        btn_ai = st.button("🤖 AI 맞춤 추천", key="nav_ai", use_container_width=True)
+        btn_ai = st.button(" AI 맞춤 추천", key="nav_ai", use_container_width=True)
 
     if btn_search: switch_to_tab("search")
     if btn_calendar: switch_to_tab("calendar")
@@ -87,7 +87,7 @@ else:
         
         # --- TAB 1: 영화 검색 ---
         if st.session_state.active_tab == "search":
-            st.header("🎬 영화 검색 서비스")
+            st.header("영화 검색 서비스")
             movie_name = st.text_input("영화 제목을 입력하세요", key="tab1_search")
 
             if st.button("검색하기", key="tab1_btn"):
@@ -104,7 +104,7 @@ else:
             # 최근 본 영화 표시
             current_history = st.session_state.current_user.get('watched_history', [])
             if current_history:
-                st.markdown("##### 🍿 최근 본 영화")
+                st.markdown("#####  최근 본 영화")
                 cols = st.columns(len(current_history))
                 for idx, item in enumerate(current_history):
                     with cols[idx]:
@@ -119,7 +119,7 @@ else:
             st.markdown("---")
 
             if st.session_state.search_results:
-                st.subheader("🔍 검색 결과")
+                st.subheader(" 검색 결과")
                 user_subscribed_otts_norm = [normalize_ott_name(o) for o in st.session_state.current_user.get("otts", [])]
 
                 cols = st.columns(4)
@@ -165,7 +165,7 @@ else:
             
         # --- TAB 2: OTT 구독 달력 ---
         elif st.session_state.active_tab == "calendar":
-            st.header("📅 나의 OTT 구독 달력")
+            st.header(" 나의 OTT 구독 달력")
             with st.form("subscription_form", clear_on_submit=True):
                 name = st.selectbox("서비스 이름", list(OTT_PLANS.keys()))
                 plan_options = list(OTT_PLANS[name].keys())
@@ -194,7 +194,7 @@ else:
                     user_manager.update_current_user_data()
                     st.success(f"✅ {name} 구독 추가 및 연동 완료! 다음 결제일: {next_payment.strftime('%Y년 %m월 %d일')}")
             
-            st.subheader("📌 내 구독 목록")
+            st.subheader(" 내 구독 목록")
             user_subs = st.session_state.current_user.get('subscriptions', [])
             if not user_subs:
                 st.info("구독 정보가 없습니다. 상단 폼을 이용해 추가해주세요.")
@@ -222,15 +222,15 @@ else:
                     """)
                     st.divider()
                 
-                st.markdown(f"## 💰 월 예상 총 지출 금액: {int(total_monthly_cost):,}원")
+                st.markdown(f"##  월 예상 총 지출 금액: {int(total_monthly_cost):,}원")
 
         # --- TAB 3: AI 맞춤 추천 ---
         elif st.session_state.active_tab == "ai":
-            st.header("🤖 AI 영화 큐레이터")
+            st.header("AI 영화 큐레이터")
             user_query = st.text_area("어떤 영화를 찾고 계신가요? (예: 주말에 가족과 볼만한 액션 영화, 스트레스 풀리는 코미디)", height=100)
-            if st.button("AI에게 추천받기 ✨", key="ai_recommend_btn"):
+            if st.button("AI에게 추천받기 ", key="ai_recommend_btn"):
                 if user_query:
-                    with st.spinner("Gemini가 영화를 고르고 있습니다... 🤔"):
+                    with st.spinner("AI가 영화를 고르고 있습니다... "):
                         current_history = st.session_state.current_user.get('watched_history', [])
                         recommendations = api.get_ai_movie_recommendations(user_query, current_history, st.session_state.current_user)
                         st.session_state.ai_recommendations = recommendations
@@ -238,7 +238,7 @@ else:
                     st.warning("내용을 입력해주세요!")
 
             if st.session_state.ai_recommendations:
-                st.subheader("🎬 Gemini의 추천 리스트")
+                st.subheader(" Gemini의 추천 리스트")
                 user_subscribed_otts_norm = [normalize_ott_name(o) for o in st.session_state.current_user.get("otts", [])]
                 
                 for rec in st.session_state.ai_recommendations:
@@ -278,7 +278,7 @@ else:
                             
                             with col_info:
                                 st.markdown(f"### {best_match['title']} ({best_match.get('release_date', '')[:4]})")
-                                st.info(f"🗣 **AI 추천 사유:** {rec_reason}")
+                                st.info(f" **AI 추천 사유:** {rec_reason}")
                                 st.write(f"⭐ 평점: {best_match.get('vote_average'):.1f}")
                                 if st.button("이 영화 자세히 보기", key=f"ai_btn_{best_match['id']}"):
                                     st.session_state.selected_movie_id = best_match["id"]
@@ -289,6 +289,6 @@ else:
                         else:
                             with col_info:
                                 st.markdown(f"### {rec_title}")
-                                st.write(f"🗣 **AI 추천 사유:** {rec_reason}")
+                                st.write(f" **AI 추천 사유:** {rec_reason}")
                                 st.caption("⚠️ TMDB에서 상세 정보를 찾을 수 없습니다.")
                         st.divider()

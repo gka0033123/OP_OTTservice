@@ -2,86 +2,29 @@
     "함은규": {
         "password": "gkadmsrb",
         "nickname": "함은규",
-        "favorites": [
-            "어벤져스: 인피니티 워",
-            "어벤져스",
-            "아이언맨 3",
-            "캡틴 아메리카: 윈터 솔져",
-            "캡틴 아메리카: 시빌 워",
-            "아이언맨"
-        ],
-        "otts": [
-            "Netflix",
-            "Disney+"
-        ],
-        "subscriptions": [
-            {
-                "name": "Netflix",
-                "plan": "월간: Basic",
-                "price": 9900,
-                "start_date": "2025-11-28",
-                "cycle": "월간",
-                "next_payment": "2025-12-28"
-            },
-            {
-                "name": "Disney+",
-                "plan": "월간: Standard",
-                "price": 9900,
-                "start_date": "2025-11-14",
-                "cycle": "월간",
-                "next_payment": "2025-12-14"
-            }
-        ],
+        "favorites": [],
+        "otts": [],
+        "subscriptions": [],
         "watched_history": [
             {
-                "id": 455016,
-                "title": "Jsem brána",
-                "poster_path": "/5O21Qx3xdCh7WiPBmDslq0ik460.jpg"
+                "id": 155,
+                "title": "다크 나이트",
+                "poster_path": "/f6dNinWX8rBM79JXKcShkfSh2oA.jpg"
             },
             {
-                "id": 299536,
-                "title": "어벤져스: 인피니티 워",
-                "poster_path": "/kmP6viwzcEkZeoi1LaVcQemcvZh.jpg"
+                "id": 872585,
+                "title": "오펜하이머",
+                "poster_path": "/jpD6z9fgNe7OqsHoDeAWQWoULde.jpg"
             },
             {
-                "id": 24428,
-                "title": "어벤져스",
-                "poster_path": "/krgjV3rJtBcEpQehODKXNCt6uFL.jpg"
+                "id": 299534,
+                "title": "어벤져스: 엔드게임",
+                "poster_path": "/z7ilT5rNN9kDo8JZmgyhM6ej2xv.jpg"
             },
             {
-                "id": 324857,
-                "title": "스파이더맨: 뉴 유니버스",
-                "poster_path": "/d9V6Q9vpVpmaca7vwSUbCajtDb3.jpg"
-            },
-            {
-                "id": 752,
-                "title": "브이 포 벤데타",
-                "poster_path": "/XkLKkL5Cw4wWM6N4c4dP2IENmb.jpg"
-            },
-            {
-                "id": 635302,
-                "title": "극장판 귀멸의 칼날: 무한열차편",
-                "poster_path": "/8VhwCJ9gqfGor5uk2sqt9ZqeacN.jpg"
-            },
-            {
-                "id": 447365,
-                "title": "가디언즈 오브 갤럭시 Vol.3",
-                "poster_path": "/zK0FTsXvkWVS3yubZkbenbAFcnY.jpg"
-            },
-            {
-                "id": 1726,
-                "title": "아이언맨",
-                "poster_path": "/ziReGUV3xURsWmcmsn2GOunPc0L.jpg"
-            },
-            {
-                "id": 268,
-                "title": "배트맨",
-                "poster_path": "/9SZjh4c1Th7MjBWc8T4x4gdF4yT.jpg"
-            },
-            {
-                "id": 558,
-                "title": "스파이더맨 2",
-                "poster_path": "/kHY0fWF4fq1zPg7G1Pro8cTqGha.jpg"
+                "id": 1084242,
+                "title": "주토피아 2",
+                "poster_path": "/ib6v6qUXzez1x2qIOLN7C0yJNPQ.jpg"
             }
         ]
     }

@@ -3,7 +3,7 @@ import requests
 import google.generativeai as genai
 import streamlit as st
 import json
-from config import TMDB_KEY, YOUTUBE_KEY, GEMINI_KEY
+from config import TMDB_KEY, GEMINI_KEY
 
 # Gemini 설정
 genai.configure(api_key=GEMINI_KEY)
@@ -66,16 +66,6 @@ def get_director(movie_id):
 def get_movie_genres(detail):
     genres = detail.get("genres", [])
     return [g["name"] for g in genres][:10]
-
-# --- YouTube API ---
-def youtube_search(query, max_results=5):
-    url = "https://www.googleapis.com/youtube/v3/search"
-    params = {
-        "key": YOUTUBE_KEY, "q": query, "part": "snippet", "type": "video",
-        "maxResults": max_results, "regionCode": "KR"
-    }
-    response = requests.get(url, params=params)
-    return response.json() if response.status_code == 200 else {}
 
 # --- Gemini API ---
 def get_ai_movie_recommendations(user_input, watched_history, current_user=None):

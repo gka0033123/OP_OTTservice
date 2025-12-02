@@ -1,13 +1,13 @@
 # views.py
-
 import streamlit as st
 import api
+# 필요한 함수만 명시적으로 import
 from user_manager import add_to_watched_history, toggle_favorite, login_user, register_user
 from config import normalize_ott_name
 
 def display_movie_details(movie_id):
     
-    # ★ 수정된 로직: 돌아갈 탭에 따라 버튼 텍스트와 로직을 결정합니다. ★
+    # 돌아가기 버튼 로직
     source = st.session_state.get("source_tab", "search")
     
     if source == "search":
@@ -18,9 +18,7 @@ def display_movie_details(movie_id):
         button_label = "⬅️ 메인 화면으로 돌아가기" 
         
     if st.button(button_label, key="back_from_detail_global"):
-        # selected_movie_id 해제
         st.session_state.selected_movie_id = None
-        # 돌아왔을 때 활성화할 탭을 source_tab으로 설정
         st.session_state.active_tab = source 
         st.rerun()
 
@@ -28,10 +26,9 @@ def display_movie_details(movie_id):
     director = api.get_director(movie_id)
     rating = api.get_movie_rating(movie_id)
 
-    # ... (나머지 display_movie_details 함수 내용은 그대로 유지)
-    # ... (toggle_favorite, add_to_watched_history 호출 시 user_manager. 없이 호출하는 것은 그대로 유지)
-    
-    if detail.get("title"):
+    movie_title = detail.get("title")
+
+    if movie_title:
         st.header(detail.get("title"))
         col1, col2 = st.columns([1, 2])
         
@@ -40,7 +37,6 @@ def display_movie_details(movie_id):
             if poster_path:
                 st.image("https://image.tmdb.org/t/p/w500" + poster_path, use_container_width=True)
             
-            movie_title = detail.get("title")
             is_fav = False
             if st.session_state.is_logged_in and st.session_state.current_user:
                 if movie_title in st.session_state.current_user.get("favorites", []):
@@ -85,8 +81,9 @@ def display_movie_details(movie_id):
 
         # OTT 제공처
         st.markdown("---")
-        st.subheader("📺 시청 가능한 OTT")
-        st.caption("아이콘을 클릭하면 TMDB 통합 시청 정보 페이지로 이동합니다.")
+        st.subheader(" 시청 가능한 OTT")
+        # ★ OTT 링크를 TMDB 페이지로 연결 (롤백)
+        st.caption("아이콘을 클릭하면 TMDB 통합 시청 정보 페이지로 이동합니다.") 
 
         providers = api.get_watch_providers(movie_id)
         
@@ -97,7 +94,8 @@ def display_movie_details(movie_id):
 
         if "results" in providers and "KR" in providers["results"]:
             kr = providers["results"]["KR"]
-            ott_link = kr.get("link")
+            # ★ TMDB 링크 사용으로 롤백
+            ott_link = kr.get("link") 
             flatrate = kr.get("flatrate", [])
 
             if flatrate:
@@ -112,6 +110,8 @@ def display_movie_details(movie_id):
                         tooltip = f"✅ 시청 가능 ({p_name})" if is_subscribed else f"🔒 미구독 ({p_name})"
                         opacity = "1.0" if is_subscribed else "0.7"
                         logo_url = "https://image.tmdb.org/t/p/w200" + p_logo
+
+                        # ★ TMDB 링크 사용으로 롤백
                         icons_html += f"<div style='text-align: center;'><a href=\"{ott_link}\" target=\"_blank\" title=\"{tooltip}\"><img src=\"{logo_url}\" style=\"width: 60px; height: 60px; border-radius: 10px; border: 3px solid {border_color}; object-fit: cover; opacity: {opacity};\"/></a></div>"
                 icons_html += "</div>"
                 st.markdown(icons_html, unsafe_allow_html=True)
@@ -121,7 +121,7 @@ def display_movie_details(movie_id):
             st.write("OTT 정보가 없습니다.")
 
         st.markdown("---")
-        st.subheader("🎬 이 영화와 유사한 추천 작품")
+        st.subheader(" 이 영화와 유사한 추천 작품")
         similar = api.get_similar_movies(movie_id)
         if similar.get("results"):
             cols = st.columns(4) 
@@ -139,29 +139,11 @@ def display_movie_details(movie_id):
         else:
             st.info("유사한 추천 영화를 찾지 못했습니다.")
 
-        st.markdown("---")
-        st.subheader("📺 YouTube 추천 영상")
-        search_terms = [f"{detail['title']} review", f"{detail['title']} trailer", f"{detail['title']} OST"]
-        videos = []
-        for term in search_terms:
-            result = api.youtube_search(term, max_results=2)
-            if "items" in result:
-                videos.extend(result["items"])
-        seen = set()
-        unique_videos = []
-        for v in videos:
-            vid = v["id"]["videoId"]
-            if vid not in seen:
-                unique_videos.append(v)
-                seen.add(vid)
-        video_cols = st.columns(3)
-        for idx, v in enumerate(unique_videos[:6]):
-            video_id = v["id"]["videoId"]
-            with video_cols[idx % 3]:
-                st.video(f"https://www.youtube.com/watch?v={video_id}")
+        # ★ YouTube 추천 영상 섹션이 완전히 제거되었습니다.
+
 
 def login_page():
-    st.title("🎬 영화 추천 서비스 - 로그인")
+    st.title(" 영화 추천 서비스 - 로그인")
     menu = ["로그인", "회원가입"]
     choice = st.sidebar.selectbox("메뉴", menu)
 

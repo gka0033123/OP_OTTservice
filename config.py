@@ -6,7 +6,6 @@ load_dotenv()
 
 # 환경 변수 로드
 TMDB_KEY = os.getenv("TMDB_API_KEY")
-YOUTUBE_KEY = os.getenv("YOUTUBE_API_KEY")
 GEMINI_KEY = os.getenv("GEMINI_API_KEY")
 USER_DATA_FILE = "users.json"
 
